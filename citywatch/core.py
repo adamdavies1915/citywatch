@@ -37,6 +37,8 @@ class Record:
     # Document hash is provenance; it does not itself trigger an alert.
     raw_hash: str = ''
     extraction: str = 'text'
+    # Late-published minutes must alert even when the meeting date has passed.
+    notify_on_discovery: bool = False
 
 
 class Matcher:
@@ -122,7 +124,7 @@ class Store:
                 historical = bool(record.when and record.when[:10] < today.isoformat())
                 rules_changed = previous and previous['rule_version'] != matcher.version
                 # Narrowing a rule is not evidence that source text was removed.
-                notify = relevant_change and not baseline and (previous or include_history or not historical) and not (rules_changed and not matches)
+                notify = relevant_change and not baseline and (previous or include_history or record.notify_on_discovery or not historical) and not (rules_changed and not matches)
                 if notify:
                     change = 'new' if not previous else ('rules_changed' if previous['rule_version'] != matcher.version else 'updated')
                     if record.status == 'cancelled':

@@ -100,6 +100,16 @@ Mailjet batches are saved before sending and retried with identical content, a s
 
 Slack digests are available as a separate, outbound-only worker. The initial destination is Bike Easy's `#policy-design`; email continues independently. Follow [the Slack setup guide](docs/slack-setup.md) to install the minimal posting-only app, store its bot token, and enable `CITYWATCH_SLACK_ENABLED`. No interactive replies or Slack message-reading permissions are enabled. The service persists its own cursor and message acknowledgements, resumes confirmed partial deliveries, respects rate limits, and pauses ambiguous sends for review. It starts with future alert revisions rather than reposting the email archive. Both workers share the existing persistent volume.
 
+## Flood Protection Authority-East
+
+The enabled `floodauthority` source reads the dynamic year folders on the [FPA-East board meeting page](https://www.floodauthority.org/business/board-meetings/), collecting board and committee agendas and minutes. It searches document contents using the existing topic rules and retains page-level links and evidence. New matching documents and relevant revisions flow through the existing daily digests.
+
+`floodauthority_lookback_days` defaults to 365 independently of the ordinary 45-day window, so delayed minutes remain discoverable. First discoveries alert even when the meeting date has passed; use `--baseline` for a deliberately quiet initialization. Repeated unchanged documents stay quiet. Folder failures, unrecognized dates, extraction gaps and download limits appear in coverage reports. Videos, archived pre-window documents, and unposted deliberations are not monitored. The first scan may queue relevant material from the preceding year.
+
+```bash
+.venv/bin/python -m citywatch scan --sources floodauthority --state var/floodauthority-review
+```
+
 ## Current limits
 
 - No recording transcription or spoken-only coverage.

@@ -11,7 +11,8 @@
     "planning",
     "council_news",
     "mayor_news",
-    "public_works_news"
+    "public_works_news",
+    "floodauthority"
   ],
   "rules": [
     {
@@ -25,7 +26,9 @@
     {
       "id": "walking",
       "priority": "direct",
-      "exclude_document_titles": ["\\bdrone flight logs?(?=[_\\W]|$)"],
+      "exclude_document_titles": [
+        "\\bdrone flight logs?(?=[_\\W]|$)"
+      ],
       "exclude_patterns": [
         "\\broof\\s+walkway pads?\\b",
         "\\bwalkway pad detail roof\\b"
@@ -54,7 +57,9 @@
     {
       "id": "autonomous_vehicles",
       "priority": "direct",
-      "exclude_patterns": ["\\bautomated vehicle location\\b"],
+      "exclude_patterns": [
+        "\\bautomated vehicle location\\b"
+      ],
       "pattern": "\\b(?:waymo|robo[ -]?taxis?|(?:autonomous|driverless|self[ -]driving|automated) (?:motor |for[ -]hire )?(?:vehicles?|cars?|taxis?)|automated driving systems?)\\b"
     },
     {
@@ -71,5 +76,6 @@
       "pattern": "\\b(?:lafitte greenway|connecting new orleans east|downtown transit center)\\b"
     }
   ],
-  "ocr": true
+  "ocr": true,
+  "floodauthority_lookback_days": 365
 }

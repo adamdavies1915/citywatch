@@ -8,10 +8,10 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote, urlsplit, urlunsplit
+from urllib.parse import quote, urlsplit, urlunsplit, urlencode
 
 ALLOWED_HOSTS = {'council.nola.gov', 'nola.gov', 'www.nola.gov', 'cityofno.granicus.com',
-                 'cityofno.legistar.com', 'cityofno.legistar1.com', 'webapi.legistar.com'}
+                 'cityofno.legistar.com', 'cityofno.legistar1.com', 'webapi.legistar.com', 'www.floodauthority.org', 'floodauthority.org'}
 
 
 def safe_url(url):
@@ -48,14 +48,24 @@ class Fetcher:
         self.cache = {}
         self.opener = urllib.request.build_opener(Redirects())
 
+    def post_form(self, url, fields):
+        # Only this read-only listing endpoint is permitted to receive a POST.
+        if url != 'https://www.floodauthority.org/wp-admin/admin-ajax.php' or fields.get('action') != 'dlp_fetch_table':
+            raise ValueError('Unsupported listing POST')
+        return self._get(url, urlencode(fields).encode())
+
     def get(self, url):
+        return self._get(url)
+
+    def _get(self, url, body=None):
         url = safe_url(url)
-        if url in self.cache:
-            content_type, raw_hash = self.cache[url]
+        key = url if body is None else url + '#post=' + hashlib.sha256(body).hexdigest()
+        if key in self.cache:
+            content_type, raw_hash = self.cache[key]
             return (self.directory / raw_hash).read_bytes(), content_type, raw_hash
         for attempt in range(3):
             try:
-                request = urllib.request.Request(url, headers={'User-Agent': 'CityWatch/0.1 public-meeting-monitor'})
+                request = urllib.request.Request(url, data=body, headers={'User-Agent': 'CityWatch/0.1 public-meeting-monitor'})
                 with deadline(self.config['timeout_seconds']), self.opener.open(request, timeout=self.config['timeout_seconds']) as response:
                     data = response.read(self.config['max_download_bytes'] + 1)
                     if len(data) > self.config['max_download_bytes']:
@@ -65,11 +75,11 @@ class Fetcher:
                     if not path.exists():
                         path.write_bytes(data)
                     with (self.directory / 'requests.jsonl').open('a') as log:
-                        log.write(json.dumps({'url': url, 'final_url': response.url, 'sha256': raw_hash,
+                        log.write(json.dumps({'url': url, 'request_key': key, 'final_url': response.url, 'sha256': raw_hash,
                                               'at': datetime.now(timezone.utc).isoformat(),
                                               'content_type': response.headers.get('Content-Type')}) + '\n')
                     result = data, response.headers.get('Content-Type', ''), raw_hash
-                    self.cache[url] = result[1:]
+                    self.cache[key] = result[1:]
                     return result
             except urllib.error.HTTPError as error:
                 if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
@@ -90,13 +100,22 @@ class ReplayFetcher:
         self.responses = {}
         for line in (self.directory / 'requests.jsonl').read_text().splitlines():
             entry = json.loads(line)
-            self.responses[entry['url']] = entry
+            self.responses[entry.get('request_key', entry['url'])] = entry
+
+    def post_form(self, url, fields):
+        if url != 'https://www.floodauthority.org/wp-admin/admin-ajax.php' or fields.get('action') != 'dlp_fetch_table':
+            raise ValueError('Unsupported listing POST')
+        return self._get(url, urlencode(fields).encode())
 
     def get(self, url):
+        return self._get(url)
+
+    def _get(self, url, body=None):
         url = safe_url(url)
-        if url not in self.responses:
+        key = url if body is None else url + '#post=' + hashlib.sha256(body).hexdigest()
+        if key not in self.responses:
             raise ValueError('URL absent from replay evidence: ' + url)
-        entry = self.responses[url]
+        entry = self.responses[key]
         data = (self.directory / entry['sha256']).read_bytes()
         if hashlib.sha256(data).hexdigest() != entry['sha256']:
             raise ValueError('Replay evidence hash mismatch')

@@ -260,6 +260,10 @@ class Collector:
         if queue:
             self.error(name, base, 'News pagination limit reached; earlier material may be unchecked')
 
+    def floodauthority(self):
+        from .floodauthority import collect
+        collect(self)
+
     def run(self, sources):
         for name in sources:
             print('Collecting ' + name + '...', flush=True)

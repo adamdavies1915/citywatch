@@ -15,7 +15,7 @@ TOPICS = {'cycling': 'Cycling', 'walking': 'Walking', 'safe_streets': 'Safe stre
           'watched_projects': 'Watched projects', 'autonomous_vehicles': 'Autonomous vehicles'}
 SOURCES = {'council': 'Council', 'legistar': 'Legistar', 'planning': 'City Planning',
            'council_news': 'Council news', 'mayor_news': 'Mayor news',
-           'public_works_news': 'Public Works'}
+           'public_works_news': 'Public Works', 'floodauthority': 'Flood Protection Authority-East'}
 HTML_EXCERPTS = 3
 NOTE = ('An agenda listing does not establish passage. Topic matches indicate relevance, '
         'not a confirmed bicycle or pedestrian impact.')
