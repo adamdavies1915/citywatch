@@ -265,11 +265,16 @@ class Collector:
         collect(self)
 
     def run(self, sources):
+        report = {}
         for name in sources:
             print('Collecting ' + name + '...', flush=True)
-            if name in NEWS:
+            if name == 'newsletters':
+                from . import newsletters
+                report['newsletter_profiles'] = self.safe(name, newsletters.DIRECTORY, lambda: newsletters.collect(self))
+            elif name in NEWS:
                 self.safe(name, NEWS[name], lambda name=name: self.news(name))
             else:
                 self.safe(name, name, getattr(self, name))
-        return {'records': self.counts, 'document_relationships': len(self.documents), 'issues': self.errors,
+        return {**report,
+                'records': self.counts, 'document_relationships': len(self.documents), 'issues': self.errors,
                 'window': [self.start.isoformat(), self.end.isoformat()]}

@@ -38,6 +38,7 @@ Rules can include `exclude_patterns` to ignore incidental matched spans while pr
 - Council RSS plus calendar reconciliation, individual committee/full-Council pages, Granicus agendas and their attachments.
 - Legistar Council agenda items, supporting documents, published agendas and minutes.
 - City Planning meeting groups and their linked PDFs, including BZA and advisory bodies.
+- Councilmember newsletter lists on the seven official member profiles. Each scan checks for dated issues within the scan window and processes linked PDFs or GovDelivery bulletins. The coverage report shows the number of issues listed by each office or whether its profile has no list. Issues published only elsewhere can be missed.
 - Council news and meeting summaries, Mayor announcements, Public Works announcements.
 
 The [research document](research/README.md) records the source investigation and design. Legistar alone is incomplete, so the Council feed is also collected. Calendar entries missing from RSS are flagged for review. Meeting and document publication gaps are retained as coverage issues.
