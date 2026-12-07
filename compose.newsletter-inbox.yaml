@@ -1,0 +1,13 @@
+services:
+  newsletter-inbox:
+    build:
+      context: ./deploy/newsletter-inbox
+    restart: unless-stopped
+    ports:
+      - "25:25"
+    volumes:
+      - newsletter-mail:/var/mail/citywatch
+      - newsletter-queue:/var/spool/postfix
+volumes:
+  newsletter-mail:
+  newsletter-queue:
