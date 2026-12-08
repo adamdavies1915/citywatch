@@ -1,6 +1,8 @@
 FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends openssh-server rsync \
+RUN apt-get update && apt-get install -y --no-install-recommends openssh-server rsync python3 \
     && rm -rf /var/lib/apt/lists/* /etc/ssh/ssh_host_* \
+    && if [ ! -x /usr/bin/rrsync ]; then gzip -dc /usr/share/doc/rsync/scripts/rrsync.gz > /usr/bin/rrsync && chmod 0755 /usr/bin/rrsync; fi \
+    && /usr/bin/rrsync -help >/dev/null \
     && groupadd -g 2000 reader && useradd -u 2000 -g reader -m reader \
     && usermod -p '*' reader && mkdir -p /run/sshd /etc/ssh/reader-keys
 COPY authorized_keys /etc/ssh/reader-keys/reader
