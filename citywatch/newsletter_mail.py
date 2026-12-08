@@ -3,11 +3,12 @@ import re
 from datetime import datetime
 from email import policy
 from email.parser import BytesParser
+from urllib.parse import unquote
 
 from . import parsers as p
 from .core import Record, digest, normalize
 
-BULLETIN = re.compile(r'https://content\.govdelivery\.com/accounts/LANOLA/bulletins/[0-9a-f]+\b', re.I)
+BULLETIN = re.compile(r'https://content\.govdelivery\.com/accounts/(?:LANOLA|LANORTA)/bulletins/[0-9a-f]+\b', re.I)
 
 
 def collect(collector, directory):
@@ -39,7 +40,8 @@ def read(collector, path, when):
     for part in message.walk():
         if part.get_content_type() not in ('text/html', 'text/plain') or part.get_content_disposition() == 'attachment':
             continue
-        for url in BULLETIN.findall(part.get_content()):
+        # GovDelivery wraps the public URL in percent-encoded click tracking links.
+        for url in BULLETIN.findall(unquote(part.get_content())):
             if url not in urls:
                 urls.append(url)
     for url in urls[:5]:
