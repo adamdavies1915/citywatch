@@ -11,7 +11,8 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit, urlunsplit, urlencode
 
 ALLOWED_HOSTS = {'content.govdelivery.com', 'council.nola.gov', 'nola.gov', 'www.nola.gov', 'cityofno.granicus.com',
-                 'cityofno.legistar.com', 'cityofno.legistar1.com', 'webapi.legistar.com', 'www.floodauthority.org', 'floodauthority.org'}
+                 'cityofno.legistar.com', 'cityofno.legistar1.com', 'webapi.legistar.com', 'www.floodauthority.org', 'floodauthority.org',
+                 'jp-appserver.jeffparish.net'}
 
 
 def safe_url(url):

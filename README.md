@@ -35,6 +35,8 @@ Rules can include `exclude_patterns` to ignore incidental matched spans while pr
 
 ## Sources
 
+- [Jefferson Parish Council](https://www.jeffparish.gov/1312/Parish-Council) current agenda and addendum PDFs, checked for matching topics each scan.
+
 - Council RSS plus calendar reconciliation, individual committee/full-Council pages, Granicus agendas and their attachments.
 - Legistar Council agenda items, supporting documents, published agendas and minutes.
 - City Planning meeting groups and their linked PDFs, including BZA and advisory bodies.

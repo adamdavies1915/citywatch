@@ -260,6 +260,10 @@ class Collector:
         if queue:
             self.error(name, base, 'News pagination limit reached; earlier material may be unchecked')
 
+    def jefferson_parish_council(self):
+        from .jefferson import INDEX, SOURCE, collect
+        self.safe(SOURCE, INDEX, lambda: collect(self))
+
     def floodauthority(self):
         from .floodauthority import collect
         collect(self)
