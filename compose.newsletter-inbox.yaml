@@ -8,6 +8,16 @@ services:
     volumes:
       - newsletter-mail:/var/mail/citywatch
       - newsletter-queue:/var/spool/postfix
+  newsletter-reader:
+    build:
+      context: ./deploy/newsletter-reader
+    restart: unless-stopped
+    ports:
+      - "100.124.64.96:2227:2222"
+    volumes:
+      - newsletter-mail:/mail:ro
+      - reader-host-key:/hostkey
 volumes:
+  reader-host-key:
   newsletter-mail:
   newsletter-queue:
