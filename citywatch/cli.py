@@ -73,6 +73,10 @@ def main():
         interrupted = False
         try:
             report = collector.run(sources)
+            if 'newsletters' in sources:
+                from .newsletter_mail import collect as collect_mail
+                inbox = (args.replay or args.state) / 'newsletter-mail'
+                report['newsletter_inbox'] = collect_mail(collector, inbox)
         except KeyboardInterrupt:
             interrupted = True
             report = {'records': collector.counts, 'issues': collector.errors + [{'source': 'run', 'url': '', 'error': 'Scan interrupted; coverage incomplete'}],
