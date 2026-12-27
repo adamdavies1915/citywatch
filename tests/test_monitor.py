@@ -120,6 +120,9 @@ class StateTests(unittest.TestCase):
 
     def test_incidental_matches_from_delivered_digests_are_excluded(self):
         cases = [
+            ('Warranty', 'VPP cycling provisions and battery cycling limits.'),
+            ('Financial report', '5125 - Sidewalk Paving and Repair $ - $ 0.14'),
+            ('Appeal', 'Every other house is one story at the sidewalk.'),
             ('Invoice', 'Koch Energy Services, LLC 20 Greenway Plaza Suite 800 Houston, TX 77046'),
             ('Invoice', 'Entergy New Orleans, LLC 20 East Greenway Plaza Statement Number: 77199'),
             ('Application form', 'Greenway Corridor Others as required ADDITIONAL INFORMATION'),
@@ -135,6 +138,9 @@ class StateTests(unittest.TestCase):
 
     def test_exclusions_preserve_real_evidence_on_same_page(self):
         cases = [
+            ('VPP cycling limits. Improve cycling safety.', 'cycling'),
+            ('5125 - Sidewalk Paving and Repair $ - $ 0.14. Fund sidewalk repairs.', 'walking'),
+            ('One story at the sidewalk. Cars would cross the sidewalk here.', 'walking'),
             ('20 Greenway Plaza, Houston. Extend the Lafitte Greenway.', 'greenways'),
             ('Greenway Corridor Others as required. Build a new greenway corridor.', 'greenways'),
             ('Shoes, blankets, grill, bike racks will be installed along Canal Street.', 'cycling'),

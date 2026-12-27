@@ -21,6 +21,7 @@
       "id": "cycling",
       "priority": "direct",
       "exclude_patterns": [
+        "\\b(?:VPP|battery) cycling\\b",
         "\\b(?:shoes|blankets|grill|tents|debris|trash)(?:,\\s*[\\w -]+){0,5},\\s*bikes?\\b(?!\\s+(?:lanes?|racks?|parking|paths?|safety|sharing|infrastructure)\\b)"
       ],
       "pattern": "\\b(?:bicycles?|bikes?|e[ -]?bikes?|bikeways?|cycling|cycle tracks?|bike[ -]sharing)\\b"
@@ -32,6 +33,8 @@
         "\\bdrone flight logs?(?=[_\\W]|$)"
       ],
       "exclude_patterns": [
+        "\\b5125\\s*-\\s*Sidewalk Paving and Repair\\s*\\$",
+        "\\bone story at the sidewalk\\b",
         "\\broof\\s+walkway pads?\\b",
         "\\bwalkway pad detail roof\\b"
       ],
